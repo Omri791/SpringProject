@@ -3,7 +3,6 @@ package com.example.projet_dev.entity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.ArrayList;
@@ -13,8 +12,11 @@ import java.util.List;
 @Table(name = "centre_de_don")
 @Getter
 @Setter
-@NoArgsConstructor
 public class CentreDeDon extends Utilisateur {
+
+    public CentreDeDon() {
+        setRole(Role.ROLE_CENTRE_DON);
+    }
 
     private String adresse;
     private String ville;

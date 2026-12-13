@@ -28,11 +28,4 @@ public class UtilisateurService {
     public void delete(Long id) {
         repository.delete(findById(id));
     }
-
-    /** +authentifier() — TODO: replace plain comparison by BCrypt (Spring Security) */
-    public Utilisateur authentifier(String email, String motDePasse) {
-        return repository.findByEmail(email)
-                .filter(u -> u.getMotDePasse().equals(motDePasse))
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Email ou mot de passe incorrect"));
-    }
 }

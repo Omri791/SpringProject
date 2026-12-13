@@ -5,6 +5,7 @@ import com.example.projet_dev.entity.Hopital;
 import com.example.projet_dev.repository.HopitalRepository;
 import com.example.projet_dev.repository.UtilisateurRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -17,6 +18,7 @@ public class HopitalService {
 
     private final HopitalRepository repository;
     private final UtilisateurRepository utilisateurRepository;
+    private final PasswordEncoder encoder;
 
     public List<Hopital> findAll() {
         return repository.findAll();
@@ -36,6 +38,7 @@ public class HopitalService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Email déjà utilisé");
         }
         hopital.setId(null);
+        hopital.setMotDePasse(encoder.encode(hopital.getMotDePasse()));
         return repository.save(hopital);
     }
 
@@ -43,7 +46,7 @@ public class HopitalService {
         Hopital h = findById(id);
         h.setNom(data.getNom());
         h.setEmail(data.getEmail());
-        if (data.getMotDePasse() != null) h.setMotDePasse(data.getMotDePasse());
+        if (data.getMotDePasse() != null) h.setMotDePasse(encoder.encode(data.getMotDePasse()));
         h.setAdresse(data.getAdresse());
         h.setVille(data.getVille());
         h.setLatitude(data.getLatitude());

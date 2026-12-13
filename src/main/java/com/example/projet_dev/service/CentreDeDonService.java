@@ -5,6 +5,7 @@ import com.example.projet_dev.entity.CentreDeDon;
 import com.example.projet_dev.repository.CentreDeDonRepository;
 import com.example.projet_dev.repository.UtilisateurRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -17,6 +18,7 @@ public class CentreDeDonService {
 
     private final CentreDeDonRepository repository;
     private final UtilisateurRepository utilisateurRepository;
+    private final PasswordEncoder encoder;
 
     public List<CentreDeDon> findAll() {
         return repository.findAll();
@@ -36,6 +38,7 @@ public class CentreDeDonService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Email déjà utilisé");
         }
         centre.setId(null);
+        centre.setMotDePasse(encoder.encode(centre.getMotDePasse()));
         return repository.save(centre);
     }
 
@@ -43,7 +46,7 @@ public class CentreDeDonService {
         CentreDeDon c = findById(id);
         c.setNom(data.getNom());
         c.setEmail(data.getEmail());
-        if (data.getMotDePasse() != null) c.setMotDePasse(data.getMotDePasse());
+        if (data.getMotDePasse() != null) c.setMotDePasse(encoder.encode(data.getMotDePasse()));
         c.setAdresse(data.getAdresse());
         c.setVille(data.getVille());
         c.setLatitude(data.getLatitude());

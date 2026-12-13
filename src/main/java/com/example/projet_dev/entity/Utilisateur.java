@@ -33,6 +33,12 @@ public class Utilisateur {
     @Column(nullable = false)
     private String motDePasse;
 
+    // fixé par la classe fille, jamais par le client
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20)
+    private Role role;
+
     @JsonIgnore   //évite la boucle JSON
     @OneToMany(mappedBy = "utilisateur",cascade = CascadeType.ALL)
     private List<Notification> notifications = new ArrayList<>();

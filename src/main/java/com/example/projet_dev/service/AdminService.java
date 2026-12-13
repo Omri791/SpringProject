@@ -5,6 +5,7 @@ import com.example.projet_dev.entity.Admin;
 import com.example.projet_dev.repository.AdminRepository;
 import com.example.projet_dev.repository.UtilisateurRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -17,6 +18,7 @@ public class AdminService {
 
     private final AdminRepository repository;
     private final UtilisateurRepository utilisateurRepository;
+    private final PasswordEncoder encoder;
 
     public List<Admin> findAll() {
         return repository.findAll();
@@ -32,6 +34,7 @@ public class AdminService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Email déjà utilisé");
         }
         admin.setId(null);
+        admin.setMotDePasse(encoder.encode(admin.getMotDePasse()));
         return repository.save(admin);
     }
 
@@ -39,7 +42,7 @@ public class AdminService {
         Admin admin = findById(id);
         admin.setNom(data.getNom());
         admin.setEmail(data.getEmail());
-        if (data.getMotDePasse() != null) admin.setMotDePasse(data.getMotDePasse());
+        if (data.getMotDePasse() != null) admin.setMotDePasse(encoder.encode(data.getMotDePasse()));
         return repository.save(admin);
     }
 

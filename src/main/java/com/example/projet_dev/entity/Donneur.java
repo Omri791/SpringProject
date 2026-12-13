@@ -3,7 +3,6 @@ package com.example.projet_dev.entity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
@@ -14,8 +13,11 @@ import java.util.List;
 @Table(name = "donneur")
 @Getter
 @Setter
-@NoArgsConstructor
 public class Donneur extends Utilisateur {
+
+    public Donneur() {
+        setRole(Role.ROLE_DONNEUR);
+    }
 
     private LocalDate dateNaissance;
     private String sexe;

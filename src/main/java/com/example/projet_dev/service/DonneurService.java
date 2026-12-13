@@ -5,6 +5,7 @@ import com.example.projet_dev.entity.Donneur;
 import com.example.projet_dev.repository.DonneurRepository;
 import com.example.projet_dev.repository.UtilisateurRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -21,6 +22,7 @@ public class DonneurService {
 
     private final DonneurRepository repository;
     private final UtilisateurRepository utilisateurRepository;
+    private final PasswordEncoder encoder;
 
     public List<Donneur> findAll() {
         return repository.findAll();
@@ -48,6 +50,7 @@ public class DonneurService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Email déjà utilisé");
         }
         donneur.setId(null);
+        donneur.setMotDePasse(encoder.encode(donneur.getMotDePasse()));
         if (donneur.getDisponibilite() == null) donneur.setDisponibilite(true);
         if (donneur.getTotalDons() == null) donneur.setTotalDons(0);
         return repository.save(donneur);
@@ -57,7 +60,7 @@ public class DonneurService {
         Donneur d = findById(id);
         d.setNom(data.getNom());
         d.setEmail(data.getEmail());
-        if (data.getMotDePasse() != null) d.setMotDePasse(data.getMotDePasse());
+        if (data.getMotDePasse() != null) d.setMotDePasse(encoder.encode(data.getMotDePasse()));
         d.setDateNaissance(data.getDateNaissance());
         d.setSexe(data.getSexe());
         d.setGroupeSanguin(data.getGroupeSanguin());
